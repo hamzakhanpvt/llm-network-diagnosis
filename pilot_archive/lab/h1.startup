@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+ip link set lo up
+ip link set eth0 up
+ip addr replace 10.10.1.10/24 dev eth0
+ip route replace default via 10.10.1.1

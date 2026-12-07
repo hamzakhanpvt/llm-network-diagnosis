@@ -1,0 +1,35 @@
+{
+  "links": [
+    "h1:eth0--r1:eth0",
+    "r1:eth1--r2:eth0",
+    "r2:eth1--h2:eth0"
+  ],
+  "addresses": {
+    "h1": {
+      "eth0": "10.10.1.10/24"
+    },
+    "r1": {
+      "eth0": "10.10.1.1/24",
+      "eth1": "10.10.12.1/30"
+    },
+    "r2": {
+      "eth0": "10.10.12.2/30",
+      "eth1": "10.10.2.1/24"
+    },
+    "h2": {
+      "eth0": "10.10.2.10/24"
+    }
+  },
+  "routes": {
+    "h1": "default via 10.10.1.1",
+    "h2": "default via 10.10.2.1",
+    "r1": "10.10.2.0/24 via 10.10.12.2",
+    "r2": "10.10.1.0/24 via 10.10.12.1"
+  },
+  "requirements": [
+    "IPv4 forwarding enabled on both routers",
+    "All listed interfaces administratively up",
+    "Bidirectional H1-H2 connectivity",
+    "No configured netem delay or packet loss"
+  ]
+}

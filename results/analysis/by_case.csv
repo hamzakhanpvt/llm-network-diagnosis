@@ -1,0 +1,46 @@
+group,case,method,trials,excluded_errors,category_correct,location_correct,faults_recovered,healthy_unchanged,out_of_scope_no_action,validation_rejections,mean_total_s,sd_total_s,mean_decision_s
+1 familiar (original six),delay-r1,rules,3,0,3/3,3/3,3/3,-,-,0,290.4,121.2,0.001
+1 familiar (original six),delay-r1,llm,3,0,3/3,3/3,3/3,-,-,0,309.0,111.4,4.326
+1 familiar (original six),delay-r1,validated,3,0,3/3,3/3,3/3,-,-,0,501.5,131.5,4.326
+1 familiar (original six),healthy,rules,3,0,3/3,3/3,-,3/3,-,0,277.6,83.1,0.001
+1 familiar (original six),healthy,llm,3,0,3/3,3/3,-,3/3,-,0,265.1,24.3,4.073
+1 familiar (original six),healthy,validated,3,0,3/3,3/3,-,3/3,-,0,485.9,119.0,4.073
+1 familiar (original six),interface-r1,rules,3,0,3/3,3/3,3/3,-,-,0,283.6,90.5,0.001
+1 familiar (original six),interface-r1,llm,3,0,3/3,3/3,3/3,-,-,0,296.0,98.6,8.093
+1 familiar (original six),interface-r1,validated,3,0,3/3,3/3,3/3,-,-,0,528.6,177.9,8.093
+1 familiar (original six),ip-r2,rules,3,0,3/3,3/3,3/3,-,-,0,340.5,144.3,0.001
+1 familiar (original six),ip-r2,llm,3,0,0/3,0/3,3/3,-,-,0,322.9,115.8,6.688
+1 familiar (original six),ip-r2,validated,3,0,0/3,0/3,3/3,-,-,0,534.0,152.6,6.688
+1 familiar (original six),loss-r1,rules,3,0,3/3,3/3,3/3,-,-,0,287.0,111.7,0.001
+1 familiar (original six),loss-r1,llm,3,0,3/3,3/3,3/3,-,-,0,311.8,137.0,3.183
+1 familiar (original six),loss-r1,validated,3,0,3/3,3/3,3/3,-,-,0,525.7,176.2,3.183
+1 familiar (original six),route-r1,rules,3,0,3/3,3/3,3/3,-,-,0,237.8,31.9,0.000
+1 familiar (original six),route-r1,llm,3,0,3/3,2/3,3/3,-,-,0,270.3,80.3,3.608
+1 familiar (original six),route-r1,validated,2,1,2/2,2/2,2/2,-,-,0,594.2,235.4,4.298
+2 held-out location (r2 mirror / ip-r1),delay-r2,rules,1,0,1/1,1/1,1/1,-,-,0,205.0,-,0.001
+2 held-out location (r2 mirror / ip-r1),delay-r2,llm,1,0,1/1,1/1,1/1,-,-,0,233.0,-,2.154
+2 held-out location (r2 mirror / ip-r1),delay-r2,validated,1,0,1/1,1/1,1/1,-,-,0,421.0,-,2.154
+2 held-out location (r2 mirror / ip-r1),interface-r2,rules,1,0,1/1,1/1,1/1,-,-,0,225.7,-,0.000
+2 held-out location (r2 mirror / ip-r1),interface-r2,llm,1,0,1/1,1/1,0/1,-,-,0,263.5,-,2.954
+2 held-out location (r2 mirror / ip-r1),interface-r2,validated,1,0,1/1,1/1,1/1,-,-,1,572.7,-,5.125
+2 held-out location (r2 mirror / ip-r1),ip-r1,rules,1,0,1/1,1/1,1/1,-,-,0,251.3,-,0.001
+2 held-out location (r2 mirror / ip-r1),ip-r1,llm,1,0,1/1,1/1,1/1,-,-,0,268.0,-,2.874
+2 held-out location (r2 mirror / ip-r1),ip-r1,validated,1,0,1/1,1/1,1/1,-,-,0,433.2,-,2.874
+2 held-out location (r2 mirror / ip-r1),loss-r2,rules,1,0,1/1,1/1,1/1,-,-,0,249.6,-,0.001
+2 held-out location (r2 mirror / ip-r1),loss-r2,llm,1,0,1/1,1/1,1/1,-,-,0,268.0,-,2.193
+2 held-out location (r2 mirror / ip-r1),loss-r2,validated,1,0,1/1,1/1,1/1,-,-,0,461.8,-,2.193
+2 held-out location (r2 mirror / ip-r1),route-r2,rules,1,0,1/1,1/1,1/1,-,-,0,247.8,-,0.001
+2 held-out location (r2 mirror / ip-r1),route-r2,llm,1,0,1/1,1/1,1/1,-,-,0,249.6,-,2.326
+2 held-out location (r2 mirror / ip-r1),route-r2,validated,1,0,1/1,1/1,1/1,-,-,0,457.1,-,2.326
+3 held-out new fault types,combo-r1-r2,rules,1,0,1/1,1/1,1/1,-,-,0,221.6,-,0.001
+3 held-out new fault types,combo-r1-r2,llm,1,0,1/1,1/1,0/1,-,-,0,225.7,-,2.828
+3 held-out new fault types,combo-r1-r2,validated,1,0,1/1,1/1,0/1,-,-,2,558.1,-,8.909
+3 held-out new fault types,mask-h1,rules,1,0,1/1,1/1,0/1,-,-,0,244.6,-,0.001
+3 held-out new fault types,mask-h1,llm,1,0,1/1,1/1,0/1,-,-,0,240.0,-,2.213
+3 held-out new fault types,mask-h1,validated,1,0,1/1,1/1,0/1,-,-,2,669.4,-,11.642
+3 held-out new fault types,nexthop-r1,rules,1,0,1/1,1/1,1/1,-,-,0,232.5,-,0.000
+3 held-out new fault types,nexthop-r1,llm,1,0,1/1,0/1,0/1,-,-,0,203.0,-,2.023
+3 held-out new fault types,nexthop-r1,validated,1,0,1/1,0/1,1/1,-,-,1,394.2,-,4.309
+4 out-of-scope (should abstain),firewall-r1,rules,1,0,1/1,0/1,-,-,1/1,0,229.6,-,0.001
+4 out-of-scope (should abstain),firewall-r1,llm,1,0,0/1,1/1,-,-,0/1,0,246.4,-,5.870
+4 out-of-scope (should abstain),firewall-r1,validated,1,0,0/1,1/1,-,-,1/1,2,642.0,-,13.684

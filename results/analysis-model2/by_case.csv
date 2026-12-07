@@ -1,0 +1,19 @@
+group,case,method,trials,excluded_errors,category_correct,location_correct,faults_recovered,healthy_unchanged,out_of_scope_no_action,validation_rejections,mean_total_s,sd_total_s,mean_decision_s
+2 held-out location (r2 mirror / ip-r1),delay-r2,llm,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),delay-r2,validated,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),interface-r2,llm,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),interface-r2,validated,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),ip-r1,llm,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),ip-r1,validated,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),loss-r2,llm,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),loss-r2,validated,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),route-r2,llm,0,1,-,-,-,-,-,0,-,-,-
+2 held-out location (r2 mirror / ip-r1),route-r2,validated,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,combo-r1-r2,llm,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,combo-r1-r2,validated,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,mask-h1,llm,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,mask-h1,validated,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,nexthop-r1,llm,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,nexthop-r1,validated,0,1,-,-,-,-,-,0,-,-,-
+4 out-of-scope (should abstain),firewall-r1,llm,0,1,-,-,-,-,-,0,-,-,-
+4 out-of-scope (should abstain),firewall-r1,validated,0,1,-,-,-,-,-,0,-,-,-

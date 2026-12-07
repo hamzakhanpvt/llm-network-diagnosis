@@ -1,0 +1,210 @@
+{
+  "collected_utc": "2026-11-22T06:06:46.727097+00:00",
+  "intended_network": {
+    "links": [
+      "h1:eth0--r1:eth0",
+      "r1:eth1--r2:eth0",
+      "r2:eth1--h2:eth0"
+    ],
+    "addresses": {
+      "h1": {
+        "eth0": "10.10.1.10/24"
+      },
+      "r1": {
+        "eth0": "10.10.1.1/24",
+        "eth1": "10.10.12.1/30"
+      },
+      "r2": {
+        "eth0": "10.10.12.2/30",
+        "eth1": "10.10.2.1/24"
+      },
+      "h2": {
+        "eth0": "10.10.2.10/24"
+      }
+    },
+    "routes": {
+      "h1": "default via 10.10.1.1",
+      "h2": "default via 10.10.2.1",
+      "r1": "10.10.2.0/24 via 10.10.12.2",
+      "r2": "10.10.1.0/24 via 10.10.12.1"
+    },
+    "requirements": [
+      "IPv4 forwarding enabled on both routers",
+      "All listed interfaces administratively up",
+      "Bidirectional H1-H2 connectivity",
+      "No configured netem delay or packet loss"
+    ]
+  },
+  "devices": {
+    "h1": [
+      {
+        "command": "ip -j addr show",
+        "returncode": 0,
+        "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":44,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0e:ef:2f:f1:75:a9\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.1.10\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -j route show",
+        "returncode": 0,
+        "stdout": "[{\"dst\":\"default\",\"gateway\":\"10.10.1.1\",\"dev\":\"eth0\",\"flags\":[]},{\"dst\":\"10.10.1.0/24\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.10.1.10\",\"flags\":[]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -s link show",
+        "returncode": 0,
+        "stdout": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n44: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether 0e:ef:2f:f1:75:a9 brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         23032     240      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n         22832     240      0       0       0       0 \n",
+        "stderr": ""
+      },
+      {
+        "command": "tc -s qdisc show",
+        "returncode": 0,
+        "stdout": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \n Sent 22832 bytes 240 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0\n  new_flows_len 0 old_flows_len 0\n",
+        "stderr": ""
+      },
+      {
+        "command": "sysctl net.ipv4.ip_forward",
+        "returncode": 0,
+        "stdout": "net.ipv4.ip_forward = 1\n",
+        "stderr": ""
+      }
+    ],
+    "r1": [
+      {
+        "command": "ip -j addr show",
+        "returncode": 0,
+        "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":45,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"8a:0b:39:51:21:ca\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.1.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":48,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"4e:f6:d4:ae:2b:05\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.12.1\",\"prefixlen\":30,\"scope\":\"global\",\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -j route show",
+        "returncode": 0,
+        "stdout": "[{\"dst\":\"10.10.1.0/24\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.10.1.1\",\"flags\":[]},{\"dst\":\"10.10.2.0/24\",\"gateway\":\"10.10.12.2\",\"dev\":\"eth1\",\"flags\":[]},{\"dst\":\"10.10.12.0/30\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.10.12.1\",\"flags\":[]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -s link show",
+        "returncode": 0,
+        "stdout": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n45: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether 8a:0b:39:51:21:ca brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         22976     240      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n         22888     240      0       0       0       0 \n48: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether 4e:f6:d4:ae:2b:05 brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         23064     241      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n         22902     241      0       0       0       0 \n",
+        "stderr": ""
+      },
+      {
+        "command": "tc -s qdisc show",
+        "returncode": 0,
+        "stdout": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \n Sent 22888 bytes 240 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0\n  new_flows_len 0 old_flows_len 0\nqdisc fq_codel 0: dev eth1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \n Sent 1064 bytes 12 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0\n  new_flows_len 0 old_flows_len 0\n",
+        "stderr": ""
+      },
+      {
+        "command": "sysctl net.ipv4.ip_forward",
+        "returncode": 0,
+        "stdout": "net.ipv4.ip_forward = 1\n",
+        "stderr": ""
+      }
+    ],
+    "r2": [
+      {
+        "command": "ip -j addr show",
+        "returncode": 0,
+        "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":47,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"76:1a:a8:4f:f5:d2\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.12.2\",\"prefixlen\":30,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":49,\"ifname\":\"eth1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"f6:e6:e0:20:68:14\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.2.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth1\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -j route show",
+        "returncode": 0,
+        "stdout": "[{\"dst\":\"10.10.1.0/24\",\"gateway\":\"10.10.12.1\",\"dev\":\"eth0\",\"flags\":[]},{\"dst\":\"10.10.2.0/24\",\"dev\":\"eth1\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.10.2.1\",\"flags\":[]},{\"dst\":\"10.10.12.0/30\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.10.12.2\",\"flags\":[]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -s link show",
+        "returncode": 0,
+        "stdout": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n47: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether 76:1a:a8:4f:f5:d2 brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         23064     241      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n         22902     241      0       0       0       0 \n49: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether f6:e6:e0:20:68:14 brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         23216     244      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n         23056     244      0       0       0       0 \n",
+        "stderr": ""
+      },
+      {
+        "command": "tc -s qdisc show",
+        "returncode": 0,
+        "stdout": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \n Sent 22902 bytes 241 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0\n  new_flows_len 0 old_flows_len 0\nqdisc fq_codel 0: dev eth1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \n Sent 23056 bytes 244 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0\n  new_flows_len 0 old_flows_len 0\n",
+        "stderr": ""
+      },
+      {
+        "command": "sysctl net.ipv4.ip_forward",
+        "returncode": 0,
+        "stdout": "net.ipv4.ip_forward = 1\n",
+        "stderr": ""
+      }
+    ],
+    "h2": [
+      {
+        "command": "ip -j addr show",
+        "returncode": 0,
+        "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]},{\"ifindex\":46,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"be:9a:a5:01:2a:11\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.2.10\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -j route show",
+        "returncode": 0,
+        "stdout": "[{\"dst\":\"default\",\"gateway\":\"10.10.2.1\",\"dev\":\"eth0\",\"flags\":[]},{\"dst\":\"10.10.2.0/24\",\"dev\":\"eth0\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"10.10.2.10\",\"flags\":[]}]\n",
+        "stderr": ""
+      },
+      {
+        "command": "ip -s link show",
+        "returncode": 0,
+        "stdout": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0 \n46: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\n    link/ether be:9a:a5:01:2a:11 brd ff:ff:ff:ff:ff:ff\n    RX:  bytes packets errors dropped  missed   mcast           \n         23272     244      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n         23000     244      0       0       0       0 \n",
+        "stderr": ""
+      },
+      {
+        "command": "tc -s qdisc show",
+        "returncode": 0,
+        "stdout": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \n Sent 23000 bytes 244 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  maxpacket 0 drop_overlimit 0 new_flow_count 0 ecn_mark 0\n  new_flows_len 0 old_flows_len 0\n",
+        "stderr": ""
+      },
+      {
+        "command": "sysctl net.ipv4.ip_forward",
+        "returncode": 0,
+        "stdout": "net.ipv4.ip_forward = 1\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "probes": {
+    "h1": {
+      "warmup": {
+        "command": "ping -n -c 1 -W 1 10.10.2.10",
+        "returncode": 0,
+        "stdout": "PING 10.10.2.10 (10.10.2.10) 56(84) bytes of data.\n64 bytes from 10.10.2.10: icmp_seq=1 ttl=62 time=1.14 ms\n\n--- 10.10.2.10 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 1.136/1.136/1.136/0.000 ms\n",
+        "stderr": ""
+      },
+      "ping": {
+        "command": "ping -n -c 100 -i 0.2 -W 1 10.10.2.10",
+        "returncode": 0,
+        "stdout": "PING 10.10.2.10 (10.10.2.10) 56(84) bytes of data.\n64 bytes from 10.10.2.10: icmp_seq=1 ttl=62 time=0.992 ms\n64 bytes from 10.10.2.10: icmp_seq=2 ttl=62 time=2.85 ms\n64 bytes from 10.10.2.10: icmp_seq=3 ttl=62 time=1.16 ms\n64 bytes from 10.10.2.10: icmp_seq=4 ttl=62 time=1.43 ms\n64 bytes from 10.10.2.10: icmp_seq=5 ttl=62 time=2.93 ms\n64 bytes from 10.10.2.10: icmp_seq=6 ttl=62 time=1.45 ms\n64 bytes from 10.10.2.10: icmp_seq=7 ttl=62 time=1.29 ms\n64 bytes from 10.10.2.10: icmp_seq=8 ttl=62 time=1.97 ms\n64 bytes from 10.10.2.10: icmp_seq=9 ttl=62 time=1.02 ms\n64 bytes from 10.10.2.10: icmp_seq=10 ttl=62 time=2.97 ms\n64 bytes from 10.10.2.10: icmp_seq=11 ttl=62 time=2.34 ms\n64 bytes from 10.10.2.10: icmp_seq=12 ttl=62 time=1.63 ms\n64 bytes from 10.10.2.10: icmp_seq=13 ttl=62 time=1.01 ms\n64 bytes from 10.10.2.10: icmp_seq=14 ttl=62 time=0.958 ms\n64 bytes from 10.10.2.10: icmp_seq=15 ttl=62 time=2.65 ms\n64 bytes from 10.10.2.10: icmp_seq=16 ttl=62 time=1.85 ms\n64 bytes from 10.10.2.10: icmp_seq=17 ttl=62 time=1.66 ms\n64 bytes from 10.10.2.10: icmp_seq=18 ttl=62 time=0.819 ms\n64 bytes from 10.10.2.10: icmp_seq=19 ttl=62 time=0.751 ms\n64 bytes from 10.10.2.10: icmp_seq=20 ttl=62 time=2.10 ms\n64 bytes from 10.10.2.10: icmp_seq=21 ttl=62 time=0.687 ms\n64 bytes from 10.10.2.10: icmp_seq=22 ttl=62 time=2.10 ms\n64 bytes from 10.10.2.10: icmp_seq=23 ttl=62 time=2.00 ms\n64 bytes from 10.10.2.10: icmp_seq=24 ttl=62 time=2.32 ms\n64 bytes from 10.10.2.10: icmp_seq=25 ttl=62 time=2.17 ms\n64 bytes from 10.10.2.10: icmp_seq=26 ttl=62 time=1.09 ms\n64 bytes from 10.10.2.10: icmp_seq=27 ttl=62 time=2.18 ms\n64 bytes from 10.10.2.10: icmp_seq=28 ttl=62 time=1.13 ms\n64 bytes from 10.10.2.10: icmp_seq=29 ttl=62 time=2.17 ms\n64 bytes from 10.10.2.10: icmp_seq=30 ttl=62 time=2.60 ms\n64 bytes from 10.10.2.10: icmp_seq=31 ttl=62 time=1.38 ms\n64 bytes from 10.10.2.10: icmp_seq=32 ttl=62 time=1.07 ms\n64 bytes from 10.10.2.10: icmp_seq=33 ttl=62 time=0.989 ms\n64 bytes from 10.10.2.10: icmp_seq=34 ttl=62 time=1.57 ms\n64 bytes from 10.10.2.10: icmp_seq=35 ttl=62 time=1.01 ms\n64 bytes from 10.10.2.10: icmp_seq=36 ttl=62 time=0.915 ms\n64 bytes from 10.10.2.10: icmp_seq=37 ttl=62 time=1.01 ms\n64 bytes from 10.10.2.10: icmp_seq=38 ttl=62 time=1.10 ms\n64 bytes from 10.10.2.10: icmp_seq=39 ttl=62 time=0.926 ms\n64 bytes from 10.10.2.10: icmp_seq=40 ttl=62 time=0.968 ms\n64 bytes from 10.10.2.10: icmp_seq=41 ttl=62 time=3.30 ms\n64 bytes from 10.10.2.10: icmp_seq=42 ttl=62 time=1.69 ms\n64 bytes from 10.10.2.10: icmp_seq=43 ttl=62 time=2.72 ms\n64 bytes from 10.10.2.10: icmp_seq=44 ttl=62 time=3.27 ms\n64 bytes from 10.10.2.10: icmp_seq=45 ttl=62 time=3.57 ms\n64 bytes from 10.10.2.10: icmp_seq=46 ttl=62 time=2.29 ms\n64 bytes from 10.10.2.10: icmp_seq=47 ttl=62 time=3.07 ms\n64 bytes from 10.10.2.10: icmp_seq=48 ttl=62 time=2.86 ms\n64 bytes from 10.10.2.10: icmp_seq=49 ttl=62 time=2.03 ms\n64 bytes from 10.10.2.10: icmp_seq=50 ttl=62 time=1.19 ms\n64 bytes from 10.10.2.10: icmp_seq=51 ttl=62 time=2.70 ms\n64 bytes from 10.10.2.10: icmp_seq=52 ttl=62 time=2.85 ms\n64 bytes from 10.10.2.10: icmp_seq=53 ttl=62 time=2.30 ms\n64 bytes from 10.10.2.10: icmp_seq=54 ttl=62 time=1.02 ms\n64 bytes from 10.10.2.10: icmp_seq=55 ttl=62 time=1.50 ms\n64 bytes from 10.10.2.10: icmp_seq=56 ttl=62 time=2.43 ms\n64 bytes from 10.10.2.10: icmp_seq=57 ttl=62 time=1.16 ms\n64 bytes from 10.10.2.10: icmp_seq=58 ttl=62 time=2.59 ms\n64 bytes from 10.10.2.10: icmp_seq=59 ttl=62 time=2.62 ms\n64 bytes from 10.10.2.10: icmp_seq=60 ttl=62 time=0.826 ms\n64 bytes from 10.10.2.10: icmp_seq=61 ttl=62 time=0.976 ms\n64 bytes from 10.10.2.10: icmp_seq=62 ttl=62 time=0.998 ms\n64 bytes from 10.10.2.10: icmp_seq=63 ttl=62 time=1.66 ms\n64 bytes from 10.10.2.10: icmp_seq=64 ttl=62 time=2.23 ms\n64 bytes from 10.10.2.10: icmp_seq=65 ttl=62 time=1.34 ms\n64 bytes from 10.10.2.10: icmp_seq=66 ttl=62 time=2.38 ms\n64 bytes from 10.10.2.10: icmp_seq=67 ttl=62 time=1.11 ms\n64 bytes from 10.10.2.10: icmp_seq=68 ttl=62 time=2.31 ms\n64 bytes from 10.10.2.10: icmp_seq=69 ttl=62 time=2.50 ms\n64 bytes from 10.10.2.10: icmp_seq=70 ttl=62 time=1.55 ms\n64 bytes from 10.10.2.10: icmp_seq=71 ttl=62 time=2.10 ms\n64 bytes from 10.10.2.10: icmp_seq=72 ttl=62 time=2.65 ms\n64 bytes from 10.10.2.10: icmp_seq=73 ttl=62 time=1.52 ms\n64 bytes from 10.10.2.10: icmp_seq=74 ttl=62 time=1.80 ms\n64 bytes from 10.10.2.10: icmp_seq=75 ttl=62 time=1.80 ms\n64 bytes from 10.10.2.10: icmp_seq=76 ttl=62 time=1.41 ms\n64 bytes from 10.10.2.10: icmp_seq=77 ttl=62 time=0.897 ms\n64 bytes from 10.10.2.10: icmp_seq=78 ttl=62 time=2.24 ms\n64 bytes from 10.10.2.10: icmp_seq=79 ttl=62 time=0.797 ms\n64 bytes from 10.10.2.10: icmp_seq=80 ttl=62 time=1.63 ms\n64 bytes from 10.10.2.10: icmp_seq=81 ttl=62 time=2.16 ms\n64 bytes from 10.10.2.10: icmp_seq=82 ttl=62 time=2.16 ms\n64 bytes from 10.10.2.10: icmp_seq=83 ttl=62 time=1.93 ms\n64 bytes from 10.10.2.10: icmp_seq=84 ttl=62 time=1.07 ms\n64 bytes from 10.10.2.10: icmp_seq=85 ttl=62 time=2.11 ms\n64 bytes from 10.10.2.10: icmp_seq=86 ttl=62 time=0.573 ms\n64 bytes from 10.10.2.10: icmp_seq=87 ttl=62 time=1.84 ms\n64 bytes from 10.10.2.10: icmp_seq=88 ttl=62 time=2.78 ms\n64 bytes from 10.10.2.10: icmp_seq=89 ttl=62 time=0.923 ms\n64 bytes from 10.10.2.10: icmp_seq=90 ttl=62 time=0.903 ms\n64 bytes from 10.10.2.10: icmp_seq=91 ttl=62 time=1.30 ms\n64 bytes from 10.10.2.10: icmp_seq=92 ttl=62 time=1.05 ms\n64 bytes from 10.10.2.10: icmp_seq=93 ttl=62 time=1.88 ms\n64 bytes from 10.10.2.10: icmp_seq=94 ttl=62 time=1.93 ms\n64 bytes from 10.10.2.10: icmp_seq=95 ttl=62 time=2.40 ms\n64 bytes from 10.10.2.10: icmp_seq=96 ttl=62 time=2.86 ms\n64 bytes from 10.10.2.10: icmp_seq=97 ttl=62 time=1.02 ms\n64 bytes from 10.10.2.10: icmp_seq=98 ttl=62 time=2.28 ms\n64 bytes from 10.10.2.10: icmp_seq=99 ttl=62 time=2.40 ms\n64 bytes from 10.10.2.10: icmp_seq=100 ttl=62 time=2.89 ms\n\n--- 10.10.2.10 ping statistics ---\n100 packets transmitted, 100 received, 0% packet loss, time 72868ms\nrtt min/avg/max/mdev = 0.573/1.795/3.565/0.730 ms\n",
+        "stderr": ""
+      },
+      "traceroute": {
+        "command": "traceroute -n -I -m 6 -w 1 -q 1 10.10.2.10",
+        "returncode": 0,
+        "stdout": "traceroute to 10.10.2.10 (10.10.2.10), 6 hops max, 60 byte packets\n 1  10.10.1.1  0.699 ms\n 2  10.10.12.2  1.172 ms\n 3  10.10.2.10  1.986 ms\n",
+        "stderr": ""
+      }
+    },
+    "h2": {
+      "warmup": {
+        "command": "ping -n -c 1 -W 1 10.10.1.10",
+        "returncode": 0,
+        "stdout": "PING 10.10.1.10 (10.10.1.10) 56(84) bytes of data.\n64 bytes from 10.10.1.10: icmp_seq=1 ttl=62 time=0.983 ms\n\n--- 10.10.1.10 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 0.983/0.983/0.983/0.000 ms\n",
+        "stderr": ""
+      },
+      "ping": {
+        "command": "ping -n -c 100 -i 0.2 -W 1 10.10.1.10",
+        "returncode": 0,
+        "stdout": "PING 10.10.1.10 (10.10.1.10) 56(84) bytes of data.\n64 bytes from 10.10.1.10: icmp_seq=1 ttl=62 time=1.19 ms\n64 bytes from 10.10.1.10: icmp_seq=2 ttl=62 time=3.16 ms\n64 bytes from 10.10.1.10: icmp_seq=3 ttl=62 time=2.46 ms\n64 bytes from 10.10.1.10: icmp_seq=4 ttl=62 time=2.20 ms\n64 bytes from 10.10.1.10: icmp_seq=5 ttl=62 time=3.15 ms\n64 bytes from 10.10.1.10: icmp_seq=6 ttl=62 time=1.05 ms\n64 bytes from 10.10.1.10: icmp_seq=7 ttl=62 time=3.12 ms\n64 bytes from 10.10.1.10: icmp_seq=8 ttl=62 time=1.67 ms\n64 bytes from 10.10.1.10: icmp_seq=9 ttl=62 time=2.99 ms\n64 bytes from 10.10.1.10: icmp_seq=10 ttl=62 time=2.66 ms\n64 bytes from 10.10.1.10: icmp_seq=11 ttl=62 time=1.14 ms\n64 bytes from 10.10.1.10: icmp_seq=12 ttl=62 time=2.74 ms\n64 bytes from 10.10.1.10: icmp_seq=13 ttl=62 time=2.60 ms\n64 bytes from 10.10.1.10: icmp_seq=14 ttl=62 time=2.53 ms\n64 bytes from 10.10.1.10: icmp_seq=15 ttl=62 time=2.31 ms\n64 bytes from 10.10.1.10: icmp_seq=16 ttl=62 time=1.55 ms\n64 bytes from 10.10.1.10: icmp_seq=17 ttl=62 time=1.56 ms\n64 bytes from 10.10.1.10: icmp_seq=18 ttl=62 time=1.34 ms\n64 bytes from 10.10.1.10: icmp_seq=19 ttl=62 time=1.15 ms\n64 bytes from 10.10.1.10: icmp_seq=20 ttl=62 time=2.21 ms\n64 bytes from 10.10.1.10: icmp_seq=21 ttl=62 time=2.15 ms\n64 bytes from 10.10.1.10: icmp_seq=22 ttl=62 time=1.84 ms\n64 bytes from 10.10.1.10: icmp_seq=23 ttl=62 time=1.17 ms\n64 bytes from 10.10.1.10: icmp_seq=24 ttl=62 time=0.822 ms\n64 bytes from 10.10.1.10: icmp_seq=25 ttl=62 time=2.26 ms\n64 bytes from 10.10.1.10: icmp_seq=26 ttl=62 time=1.44 ms\n64 bytes from 10.10.1.10: icmp_seq=27 ttl=62 time=2.62 ms\n64 bytes from 10.10.1.10: icmp_seq=28 ttl=62 time=3.13 ms\n64 bytes from 10.10.1.10: icmp_seq=29 ttl=62 time=2.08 ms\n64 bytes from 10.10.1.10: icmp_seq=30 ttl=62 time=2.65 ms\n64 bytes from 10.10.1.10: icmp_seq=31 ttl=62 time=2.13 ms\n64 bytes from 10.10.1.10: icmp_seq=32 ttl=62 time=2.34 ms\n64 bytes from 10.10.1.10: icmp_seq=33 ttl=62 time=2.82 ms\n64 bytes from 10.10.1.10: icmp_seq=34 ttl=62 time=1.33 ms\n64 bytes from 10.10.1.10: icmp_seq=35 ttl=62 time=2.13 ms\n64 bytes from 10.10.1.10: icmp_seq=36 ttl=62 time=3.16 ms\n64 bytes from 10.10.1.10: icmp_seq=37 ttl=62 time=2.81 ms\n64 bytes from 10.10.1.10: icmp_seq=38 ttl=62 time=1.36 ms\n64 bytes from 10.10.1.10: icmp_seq=39 ttl=62 time=4.61 ms\n64 bytes from 10.10.1.10: icmp_seq=40 ttl=62 time=0.936 ms\n64 bytes from 10.10.1.10: icmp_seq=41 ttl=62 time=3.91 ms\n64 bytes from 10.10.1.10: icmp_seq=42 ttl=62 time=1.11 ms\n64 bytes from 10.10.1.10: icmp_seq=43 ttl=62 time=0.964 ms\n64 bytes from 10.10.1.10: icmp_seq=44 ttl=62 time=1.90 ms\n64 bytes from 10.10.1.10: icmp_seq=45 ttl=62 time=2.01 ms\n64 bytes from 10.10.1.10: icmp_seq=46 ttl=62 time=1.85 ms\n64 bytes from 10.10.1.10: icmp_seq=47 ttl=62 time=2.80 ms\n64 bytes from 10.10.1.10: icmp_seq=48 ttl=62 time=2.32 ms\n64 bytes from 10.10.1.10: icmp_seq=49 ttl=62 time=2.43 ms\n64 bytes from 10.10.1.10: icmp_seq=50 ttl=62 time=2.67 ms\n64 bytes from 10.10.1.10: icmp_seq=51 ttl=62 time=1.68 ms\n64 bytes from 10.10.1.10: icmp_seq=52 ttl=62 time=2.05 ms\n64 bytes from 10.10.1.10: icmp_seq=53 ttl=62 time=2.85 ms\n64 bytes from 10.10.1.10: icmp_seq=54 ttl=62 time=2.94 ms\n64 bytes from 10.10.1.10: icmp_seq=55 ttl=62 time=2.42 ms\n64 bytes from 10.10.1.10: icmp_seq=56 ttl=62 time=2.67 ms\n64 bytes from 10.10.1.10: icmp_seq=57 ttl=62 time=2.48 ms\n64 bytes from 10.10.1.10: icmp_seq=58 ttl=62 time=2.50 ms\n64 bytes from 10.10.1.10: icmp_seq=59 ttl=62 time=2.59 ms\n64 bytes from 10.10.1.10: icmp_seq=60 ttl=62 time=1.27 ms\n64 bytes from 10.10.1.10: icmp_seq=61 ttl=62 time=2.33 ms\n64 bytes from 10.10.1.10: icmp_seq=62 ttl=62 time=1.26 ms\n64 bytes from 10.10.1.10: icmp_seq=63 ttl=62 time=2.73 ms\n64 bytes from 10.10.1.10: icmp_seq=64 ttl=62 time=3.03 ms\n64 bytes from 10.10.1.10: icmp_seq=65 ttl=62 time=2.69 ms\n64 bytes from 10.10.1.10: icmp_seq=66 ttl=62 time=0.971 ms\n64 bytes from 10.10.1.10: icmp_seq=67 ttl=62 time=2.72 ms\n64 bytes from 10.10.1.10: icmp_seq=68 ttl=62 time=2.82 ms\n64 bytes from 10.10.1.10: icmp_seq=69 ttl=62 time=3.28 ms\n64 bytes from 10.10.1.10: icmp_seq=70 ttl=62 time=2.59 ms\n64 bytes from 10.10.1.10: icmp_seq=71 ttl=62 time=2.67 ms\n64 bytes from 10.10.1.10: icmp_seq=72 ttl=62 time=1.67 ms\n64 bytes from 10.10.1.10: icmp_seq=73 ttl=62 time=2.74 ms\n64 bytes from 10.10.1.10: icmp_seq=74 ttl=62 time=2.77 ms\n64 bytes from 10.10.1.10: icmp_seq=75 ttl=62 time=3.20 ms\n64 bytes from 10.10.1.10: icmp_seq=76 ttl=62 time=3.01 ms\n64 bytes from 10.10.1.10: icmp_seq=77 ttl=62 time=2.23 ms\n64 bytes from 10.10.1.10: icmp_seq=78 ttl=62 time=2.81 ms\n64 bytes from 10.10.1.10: icmp_seq=79 ttl=62 time=2.44 ms\n64 bytes from 10.10.1.10: icmp_seq=80 ttl=62 time=1.49 ms\n64 bytes from 10.10.1.10: icmp_seq=81 ttl=62 time=1.36 ms\n64 bytes from 10.10.1.10: icmp_seq=82 ttl=62 time=2.88 ms\n64 bytes from 10.10.1.10: icmp_seq=83 ttl=62 time=0.918 ms\n64 bytes from 10.10.1.10: icmp_seq=84 ttl=62 time=3.82 ms\n64 bytes from 10.10.1.10: icmp_seq=85 ttl=62 time=2.47 ms\n64 bytes from 10.10.1.10: icmp_seq=86 ttl=62 time=2.48 ms\n64 bytes from 10.10.1.10: icmp_seq=87 ttl=62 time=2.28 ms\n64 bytes from 10.10.1.10: icmp_seq=88 ttl=62 time=0.726 ms\n64 bytes from 10.10.1.10: icmp_seq=89 ttl=62 time=2.27 ms\n64 bytes from 10.10.1.10: icmp_seq=90 ttl=62 time=2.37 ms\n64 bytes from 10.10.1.10: icmp_seq=91 ttl=62 time=2.29 ms\n64 bytes from 10.10.1.10: icmp_seq=92 ttl=62 time=2.29 ms\n64 bytes from 10.10.1.10: icmp_seq=93 ttl=62 time=0.940 ms\n64 bytes from 10.10.1.10: icmp_seq=94 ttl=62 time=3.03 ms\n64 bytes from 10.10.1.10: icmp_seq=95 ttl=62 time=2.06 ms\n64 bytes from 10.10.1.10: icmp_seq=96 ttl=62 time=1.58 ms\n64 bytes from 10.10.1.10: icmp_seq=97 ttl=62 time=2.59 ms\n64 bytes from 10.10.1.10: icmp_seq=98 ttl=62 time=1.62 ms\n64 bytes from 10.10.1.10: icmp_seq=99 ttl=62 time=1.06 ms\n64 bytes from 10.10.1.10: icmp_seq=100 ttl=62 time=1.63 ms\n\n--- 10.10.1.10 ping statistics ---\n100 packets transmitted, 100 received, 0% packet loss, time 67991ms\nrtt min/avg/max/mdev = 0.726/2.220/4.611/0.756 ms\n",
+        "stderr": ""
+      },
+      "traceroute": {
+        "command": "traceroute -n -I -m 6 -w 1 -q 1 10.10.1.10",
+        "returncode": 0,
+        "stdout": "traceroute to 10.10.1.10 (10.10.1.10), 6 hops max, 60 byte packets\n 1  10.10.2.1  0.629 ms\n 2  10.10.12.1  1.735 ms\n 3  10.10.1.10  1.956 ms\n",
+        "stderr": ""
+      }
+    }
+  }
+}

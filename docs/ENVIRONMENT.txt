@@ -1,0 +1,3 @@
+Python 3.14.4
+Current version: 3.8.4
+kathara/base@sha256:8a2e70ac8f51bb283b8549fd686f65f9a1ef4487fe2c81849cb74d301e61970b

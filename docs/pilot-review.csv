@@ -1,0 +1,7 @@
+injected_condition,expected_device,expected_interface,model,gemini_type,type_correct,location_correct,api_seconds,rules_type,rules_type_correct,evidence_file,diagnosis_file,h1_loss_percent,h1_avg_rtt_ms,h2_loss_percent,h2_avg_rtt_ms
+healthy,none,,gemini-3.5-flash-lite,healthy,True,True,7.787483248001081,healthy,True,evidence-1795323748129497574.json,diagnosis-1795325149204175160.json,0.0,2.048,0.0,2.68
+route,r1,eth1,gemini-3.5-flash-lite,route,True,True,3.7830461769990507,route,True,evidence-1795325365346534138.json,diagnosis-1795325659986355042.json,100.0,,100.0,
+ip,r2,eth1,gemini-3.5-flash-lite,route,False,True,2.440687688998878,ip,True,evidence-1795326381239919818.json,diagnosis-1795326423424855479.json,100.0,,100.0,
+interface,r1,eth1,gemini-3.5-flash-lite,interface,True,True,1.952520654995169,interface,True,evidence-1795326748801906912.json,diagnosis-1795326865314489681.json,100.0,,100.0,
+delay,r1,eth1,gemini-3.5-flash-lite,delay,True,True,2.2381245349970413,delay,True,evidence-1795327402787604530.json,diagnosis-1795327535506855721.json,0.0,217.543,0.0,297.746
+loss,r1,eth1,gemini-3.5-flash-lite,loss,True,True,2.0751966680036276,loss,True,evidence-1795328088633553610.json,diagnosis-1795328122353883094.json,20.0,2.113,27.0,2.021

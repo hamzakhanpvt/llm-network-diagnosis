@@ -1,0 +1,38 @@
+test_healthy_post_repair_files (test_stage2.RulesTests.test_healthy_post_repair_files) ... ok
+test_interface_repair_includes_route_without_hiding_in_executor (test_stage2.RulesTests.test_interface_repair_includes_route_without_hiding_in_executor) ... ok
+test_ip_case_return_route_is_present (test_stage2.RulesTests.test_ip_case_return_route_is_present) ... ok
+test_real_pilot_categories_and_locations (test_stage2.RulesTests.test_real_pilot_categories_and_locations) ... ok
+test_symmetric_fault_on_other_router (test_stage2.RulesTests.test_symmetric_fault_on_other_router) ... ok
+test_unknown_on_incomplete_observations (test_stage2.RulesTests.test_unknown_on_incomplete_observations) ... ok
+test_address_only_wrong_but_connected_is_rejected (test_stage2.ValidationTests.test_address_only_wrong_but_connected_is_rejected) ... ok
+test_extra_route_rejected_even_when_connectivity_passes (test_stage2.ValidationTests.test_extra_route_rejected_even_when_connectivity_passes) ... ok
+test_fingerprints_ignore_counters_but_not_configuration (test_stage2.ValidationTests.test_fingerprints_ignore_counters_but_not_configuration) ... ok
+test_invalid_json_fails_closed (test_stage2.ValidationTests.test_invalid_json_fails_closed) ... ok
+test_no_guess_when_probe_is_missing (test_stage2.ValidationTests.test_no_guess_when_probe_is_missing) ... ok
+test_packet_loss_and_latency_requirements (test_stage2.ValidationTests.test_packet_loss_and_latency_requirements) ... ok
+test_prompt_omits_truth_paths_and_metadata (test_stage2.ValidationTests.test_prompt_omits_truth_paths_and_metadata) ... ok
+test_real_unrepaired_faults_are_rejected (test_stage2.ValidationTests.test_real_unrepaired_faults_are_rejected) ... ok
+test_safety_vs_semantics_are_different (test_stage2.ValidationTests.test_safety_vs_semantics_are_different) ... ok
+test_shell_injection_and_external_devices_rejected (test_stage2.ValidationTests.test_shell_injection_and_external_devices_rejected) ... ok
+test_too_few_packets (test_stage2.ValidationTests.test_too_few_packets) ... ok
+test_api_failure_not_silently_removed (test_stage2.WorkflowTests.test_api_failure_not_silently_removed) ... ok
+test_full_runner_writes_three_paired_outcomes (test_stage2.WorkflowTests.test_full_runner_writes_three_paired_outcomes) ... Preparing route-r1, replicate 1
+  Running rules
+  rules: requirements_met
+  Running llm
+  llm: requirements_met
+  Running validated
+  validated: requirements_met
+ok
+test_kathara_shell_argument_boundaries (test_stage2.WorkflowTests.test_kathara_shell_argument_boundaries) ... ok
+test_llm_and_validated_share_first_proposal_feedback_only_after_rejection (test_stage2.WorkflowTests.test_llm_and_validated_share_first_proposal_feedback_only_after_rejection) ... ok
+test_main_and_sandbox_have_different_kathara_names (test_stage2.WorkflowTests.test_main_and_sandbox_have_different_kathara_names) ... ok
+test_sandbox_rejects_noop_and_accepts_correct_repair_without_changing_main (test_stage2.WorkflowTests.test_sandbox_rejects_noop_and_accepts_correct_repair_without_changing_main) ... ok
+test_summary_skips_shared_api_record_and_retains_failure (test_stage2.WorkflowTests.test_summary_skips_shared_api_record_and_retains_failure) ... ok
+test_unsafe_initial_proposal_can_be_corrected_without_stale_status (test_stage2.WorkflowTests.test_unsafe_initial_proposal_can_be_corrected_without_stale_status) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.064s
+
+OK
+Saved: /tmp/tmp74iwo78f/run/summary.csv

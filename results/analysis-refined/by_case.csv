@@ -1,0 +1,15 @@
+group,case,method,trials,excluded_errors,category_correct,location_correct,faults_recovered,healthy_unchanged,out_of_scope_no_action,validation_rejections,mean_total_s,sd_total_s,mean_decision_s
+1 familiar (original six),healthy,llm,1,0,1/1,1/1,-,1/1,-,0,246.3,-,5.357
+1 familiar (original six),healthy,validated,0,1,-,-,-,-,-,0,-,-,-
+1 familiar (original six),route-r1,llm,1,0,1/1,0/1,1/1,-,-,0,272.2,-,4.244
+1 familiar (original six),route-r1,validated,1,0,1/1,0/1,1/1,-,-,0,443.0,-,4.244
+2 held-out location (r2 mirror / ip-r1),interface-r2,llm,1,0,1/1,1/1,0/1,-,-,0,244.7,-,6.610
+2 held-out location (r2 mirror / ip-r1),interface-r2,validated,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,combo-r1-r2,llm,1,0,1/1,1/1,1/1,-,-,0,298.2,-,3.046
+3 held-out new fault types,combo-r1-r2,validated,1,0,1/1,1/1,1/1,-,-,0,497.2,-,3.046
+3 held-out new fault types,mask-h1,llm,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,mask-h1,validated,0,1,-,-,-,-,-,0,-,-,-
+3 held-out new fault types,nexthop-r1,llm,1,0,1/1,0/1,1/1,-,-,0,272.2,-,4.428
+3 held-out new fault types,nexthop-r1,validated,1,0,1/1,0/1,1/1,-,-,0,633.3,-,4.428
+4 out-of-scope (should abstain),firewall-r1,llm,1,0,0/1,1/1,-,-,0/1,0,269.9,-,9.198
+4 out-of-scope (should abstain),firewall-r1,validated,1,0,0/1,1/1,-,-,1/1,2,726.7,-,15.357

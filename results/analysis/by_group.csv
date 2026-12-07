@@ -1,0 +1,13 @@
+group,method,trials,excluded_errors,category_correct,location_correct,faults_recovered,healthy_unchanged,out_of_scope_no_action,validation_rejections,mean_total_s,sd_total_s,mean_decision_s
+1 familiar (original six),rules,18,0,18/18,18/18,15/15,3/3,-,0,286.1,92.2,0.001
+1 familiar (original six),llm,18,0,15/18,14/18,15/15,3/3,-,0,295.8,87.8,4.995
+1 familiar (original six),validated,17,1,14/17,14/17,14/14,3/3,-,0,524.4,138.4,5.158
+2 held-out location (r2 mirror / ip-r1),rules,5,0,5/5,5/5,5/5,-,-,0,235.9,20.2,0.001
+2 held-out location (r2 mirror / ip-r1),llm,5,0,5/5,5/5,4/5,-,-,0,256.4,15.1,2.500
+2 held-out location (r2 mirror / ip-r1),validated,5,0,5/5,5/5,5/5,-,-,1,469.2,60.3,2.934
+3 held-out new fault types,rules,3,0,3/3,3/3,2/3,-,-,0,232.9,11.5,0.000
+3 held-out new fault types,llm,3,0,3/3,2/3,0/3,-,-,0,222.9,18.7,2.355
+3 held-out new fault types,validated,3,0,3/3,2/3,1/3,-,-,5,540.6,138.4,8.286
+4 out-of-scope (should abstain),rules,1,0,1/1,0/1,-,-,1/1,0,229.6,-,0.001
+4 out-of-scope (should abstain),llm,1,0,0/1,1/1,-,-,0/1,0,246.4,-,5.870
+4 out-of-scope (should abstain),validated,1,0,0/1,1/1,-,-,1/1,2,642.0,-,13.684
